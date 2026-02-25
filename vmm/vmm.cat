@@ -89,9 +89,9 @@ let Rel = (REL | SC) & (W | F)
   To make such examples work in VMM, we define a carry-dep relation, and extend all dependencies to not only include the immediate dependency, but also any dependencies carried over from earlier loads.
  *)
 let carry-dep = data;rfi | addr | ctrl
-let ctrl = carry-dep* ; ctrl
-let addr = carry-dep* ; addr
-let data = carry-dep* ; data
+let ctrl = carry-dep*;ctrl
+let addr = carry-dep*;addr
+let data = carry-dep*;data
 let dep = ctrl | addr | data
 
 (* Note: Plain writes can be elided and therefore are generally not ordered by things that order writes *)
@@ -102,8 +102,8 @@ let bob = [Acq];po | po;[Rel] | [SC];po;[SC] | po;[SC & F];po | [R];po;[Acq & F]
 let ppo = bob | [Marked];(dep | coi | fri);[W & Marked]
 
 (* Important: these relations satisfy
-    ppo ; [~Marked] ; po <= ppo
-    po ;  [~R] & [~Marked] ; ppo <= ppo
+    ppo;[~Marked];po <= ppo
+    po;[~R] & [~Marked];ppo <= ppo
   I.e., the only way to order an unmarked operation on the right (unmarked operation other than reads on the left), is through a barrier that will also order everything that comes after (before) the unmarked orperation.
  *)
 
