@@ -62,6 +62,9 @@ let rfi = rf & int
 let coi = co & int
 let fri = fr & int
 
+(** Non-value-returning RMW operations are not considered reads **)
+let R = R \ NORETURN
+
 (** Atomicity **)
 empty rmw & (fr;co)
 
